@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempahan Iftar - Surau Al-Mustaqim (1448H)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#edf2f0;color:#111;padding-bottom:40px}
+header{background:linear-gradient(135deg,#065f46,#022c22);color:#fff;padding:30px 16px 50px;border-bottom:4px solid #d97706}
+.w{max-width:780px;margin:0 auto}
+h1{font-size:26px;margin:6px 0}
+.sub{color:#d1fae5;font-size:14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-top:20px}
+.kpi{background:rgba(255,255,255,.12);border:1px solid rgba(253,230,138,.4);border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:center}
+.kpi b{font-size:20px}.kpi span{font-size:11px;color:#fde68a}
+.kpi.big{background:linear-gradient(135deg,#fef08a,#facc15);border:2px solid #fff;text-align:center}
+.kpi.big b{font-size:28px;color:#064e3b;line-height:1.1}
+.kpi.big span{font-size:11px;color:#064e3b;font-weight:800;text-transform:uppercase;margin-top:3px}
+main{max-width:780px;margin:-28px auto 0;padding:0 14px}
+.card{background:#fff;border:1px solid #d1d5db;border-radius:14px;padding:18px;margin-bottom:14px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.ch h2{font-size:17px;color:#064e3b}
+.btn-s{background:#ecfdf5;color:#064e3b;border:1px solid #6ee7b7;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.d{background:#fff;border:1.5px solid #d1d5db;border-radius:9px;padding:8px;text-align:left;cursor:pointer}
+.d:hover:not(:disabled){border-color:#064e3b;background:#f0fdf4}
+.d.sel{background:#064e3b;border-color:#064e3b;color:#fff}
+.d.sel .dr{color:#fde68a}.d.sel .dd{color:#fff}.d.sel .dq{color:#d1fae5}
+.d.full{background:#fef2f2;border:1.5px solid #dc2626;cursor:not-allowed}
+.dr{font-size:10px;font-weight:800;color:#047857;text-transform:uppercase}
+.dd{font-size:13px;font-weight:700;color:#111;margin:2px 0}
+.dq{font-size:10.5px;font-weight:700;color:#065f46}
+.dq.low{color:#d97706}.dq.zero{color:#dc2626;font-weight:800}
+.d.full .dr,.d.full .dd{color:#991b1b}
+label.lbl{display:block;font-size:14px;font-weight:700;color:#064e3b;margin-bottom:8px}
+.inp{width:100%;border:1.5px solid #9ca3af;border-radius:9px;padding:10px 12px;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.stp{display:flex;align-items:center;gap:10px}
+.stp button{width:40px;height:40px;border-radius:50%;border:2px solid #064e3b;background:#fff;color:#064e3b;font-size:20px;font-weight:700;cursor:pointer}
+.stp input{width:54px;text-align:center;font-size:20px;font-weight:800;color:#064e3b;border:none;border-bottom:2px solid #064e3b}
+.tot{background:#ecfdf5;border:1.5px solid #047857;border-radius:10px;padding:8px 16px;text-align:right}
+.tot b{font-size:22px;color:#064e3b;display:block}.tot span{font-size:10px;color:#065f46;font-weight:700;text-transform:uppercase}
+.act{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.go{background:#064e3b;color:#fff;border:none;border-radius:10px;padding:13px 26px;font-size:15px;font-weight:700;cursor:pointer}
+.go:disabled{opacity:.6}.rst{background:0;border:0;color:#064e3b;font-weight:700;text-decoration:underline;cursor:pointer}
+.msg{display:none;margin-top:14px;padding:13px;border-radius:10px;font-size:14px;font-weight:600}
+.msg.ok{display:block;background:#ecfdf5;border:1.5px solid #059669;color:#064e3b}
+.msg.err{display:block;background:#fef2f2;border:1.5px solid #dc2626;color:#991b1b}
+.hid{display:none}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,1fr)}.kpis{grid-template-columns:1fr 1fr}.kpi.big{grid-column:span 2}}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <h1>Tempahan Slot Tajaan Iftar</h1>
+  <p class="sub">Surau Al-Mustaqim, Mentari Court &bull; Ramadan 1448H / 2027</p>
+  <div class="kpis">
+    <div class="kpi"><b>RM100</b><span>Setiap slot</span></div>
+    <div class="kpi"><b>10 slot</b><span>Kuota sehari</span></div>
+    <div class="kpi big"><b id="remKpi">300 / 300</b><span id="remLbl">Baki Slot Tinggal</span></div>
+  </div>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="ch">
+      <h2>Kalendar Ramadan 1448H</h2>
+      <button type="button" id="tog" class="btn-s">Sembunyi</button>
+    </div>
+    <div id="cal" class="grid"></div>
+  </section>
+
+  <form id="f">
+    <div class="card">
+      <label class="lbl">1. Hari Ramadan &amp; Tarikh *</label>
+      <select id="day" required class="inp"></select>
+    </div>
+    <div class="card">
+      <label class="lbl">2. Bilangan Slot *</label>
+      <div class="row">
+        <div class="stp">
+          <button type="button" id="min">-</button>
+          <input id="slt" type="number" value="1" readonly>
+          <button type="button" id="pls">+</button>
+        </div>
+        <div class="tot"><span>Jumlah Sumbangan</span><b id="amt">RM100</b></div>
+      </div>
+    </div>
+    <div class="card"><label class="lbl">3. Nama Penuh Penaja *</label><input id="nm" required class="inp" placeholder="Nama penuh mengikut IC"></div>
+    <div class="card"><label class="lbl">4. No. Telefon (WhatsApp) *</label><input id="ph" type="tel" required class="inp" placeholder="Contoh: 0123456789"></div>
+    <div class="card"><label class="lbl">5. Organisasi / Keluarga / Niat</label><input id="org" class="inp" placeholder="Pilihan"></div>
+    <div class="card"><label class="lbl">6. Resit Sumbangan (JPG/PNG/PDF, maks 5MB) *</label><input id="rc" type="file" accept=".jpg,.jpeg,.png,.pdf" required class="inp"></div>
+    <div class="act">
+      <button type="submit" id="sb" class="go">Hantar &amp; Sahkan Tempahan</button>
+      <button type="button" id="rs" class="rst">Kosongkan</button>
+    </div>
+  </form>
+  <div id="msg" class="msg"></div>
+</main>
+
+<script>
+// GANTI URL DI BAWAH DENGAN WEB APP URL GOOGLE APPS SCRIPT ANDA:
+var URL = 'https://script.google.com/macros/s/AKfycbwihCnbadReww1IzHsrUbfpzZo-sPjmn5b6lSjublzo0Ca1Q4DnPEkySTTGX0twUQ3W/exec';
+
+var MAX = 10, TOT = 300, booked = {}, days = [];
+var $ = function(id){ return document.getElementById(id); };
+var bln = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+var st = new Date(2027, 1, 8);
+for (var i = 1; i <= 30; i++) {
+  var d = new Date(st.getTime()); d.setDate(st.getDate() + i - 1);
+  var sd = d.getDate() + ' ' + bln[d.getMonth()];
+  days.push({ n: i, sd: sd, lb: i + ' Ramadan (' + sd + ' 2027)' });
+}
+
+function rem(lb){ return Math.max(0, MAX - (booked[lb] || 0)); }
+function hi(v){
+  var b = $('cal').querySelectorAll('.d');
+  for (var i = 0; i < b.length; i++) b[i].classList.toggle('sel', b[i].dataset.v === v);
+}
+function upd(){
+  var m = $('day').value ? (rem($('day').value) || 1) : MAX;
+  var v = parseInt($('slt').value, 10) || 1;
+  if (v < 1) v = 1; if (v > m) v = m;
+  $('slt').value = v; $('amt').textContent = 'RM' + (v * 100);
+}
+function draw(){
+  var cur = $('day').value, usedAll = 0;
+  $('day').innerHTML = '<option value="">-- Pilih tarikh --</option>';
+  $('cal').innerHTML = '';
+  days.forEach(function(it){
+    var u = booked[it.lb] || 0, r = Math.max(0, MAX - u); usedAll += u;
+    var o = document.createElement('option');
+    o.value = it.lb; o.textContent = it.lb + ' - ' + (r ? 'Baki: ' + r + ' slot' : 'PENUH');
+    if (!r) { o.disabled = true; o.style.color = '#dc2626'; }
+    $('day').appendChild(o);
+    var b = document.createElement('button');
+    b.type = 'button'; b.dataset.v = it.lb; b.disabled = !r;
+    b.className = 'd' + (r ? '' : ' full');
+    b.innerHTML = '<div class="dr">' + it.n + ' Ramadan</div><div class="dd">' + it.sd + '</div>' +
+      '<div class="dq ' + (r === 0 ? 'zero' : (r <= 3 ? 'low' : '')) + '">' + (r ? 'Baki: ' + r + ' slot' : 'PENUH') + '</div>';
+    b.onclick = function(){ $('day').value = it.lb; hi(it.lb); upd(); $('day').scrollIntoView({behavior:'smooth',block:'center'}); };
+    $('cal').appendChild(b);
+  });
+  if (cur && rem(cur) > 0) { $('day').value = cur; hi(cur); }
+  $('remKpi').textContent = Math.max(0, TOT - usedAll) + ' / ' + TOT;
+  $('remLbl').textContent = 'Baki Tinggal (' + usedAll + ' Ditempah)';
+}
+function load(){
+  if (!URL || URL === 'https://script.google.com/macros/s/AKfycbwihCnbadReww1IzHsrUbfpzZo-sPjmn5b6lSjublzo0Ca1Q4DnPEkySTTGX0twUQ3W/exec') return;
+  fetch(URL).then(function(r){ return r.json(); }).then(function(j){
+    if (j && j.status === 'ok' && j.bookedByDay) { booked = j.bookedByDay; draw(); upd(); }
+  }).catch(function(){});
+}
+
+draw(); load();
+$('day').onchange = function(){ hi($('day').value); upd(); };
+$('tog').onclick = function(){ var h = $('cal').classList.toggle('hid'); $('tog').textContent = h ? 'Papar' : 'Sembunyi'; };
+$('min').onclick = function(){ $('slt').value = Math.max(1, (+$('slt').value || 1) - 1); upd(); };
+$('pls').onclick = function(){ $('slt').value = (+$('slt').value || 1) + 1; upd(); };
+$('rs').onclick = function(){ $('f').reset(); $('slt').value = 1; upd(); hi(''); $('msg').className = 'msg'; };
+
+$('f').onsubmit = function(e){
+  e.preventDefault();
+  if (!URL || URL === 'LETAK_URL_ANDA_DI_SINI') { $('msg').className = 'msg err'; $('msg').textContent = 'Sila masukkan Web App URL Apps Script di dalam kod.'; return; }
+  var lb = $('day').value, sl = +$('slt').value || 1, r = rem(lb), fl = $('rc').files[0];
+  if (sl > r) { $('msg').className = 'msg err'; $('msg').textContent = 'Maaf, baki tarikh ini tinggal ' + r + ' slot.'; return; }
+  if (!fl || fl.size > 5242880) { $('msg').className = 'msg err'; $('msg').textContent = 'Sila pilih fail resit (maksimum 5MB).'; return; }
+  $('sb').disabled = true; $('sb').textContent = 'Sedang merekod...'; $('msg').className = 'msg';
+  var rd = new FileReader();
+  rd.onload = function(){
+    fetch(URL, {
+      method: 'POST', mode: 'no-cors', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        ramadanDay: lb, slots: sl, name: $('nm').value, phone: $('ph').value,
+        organization: $('org').value, fileName: fl.name, mimeType: fl.type,
+        fileData: rd.result.split(',')[1]
+      })
+    }).then(function(){
+      booked[lb] = (booked[lb] || 0) + sl; draw();
+      $('msg').className = 'msg ok';
+      $('msg').innerHTML = 'Alhamdulillah, tempahan <b>' + sl + ' slot</b> bagi <b>' + lb + '</b> telah disahkan!<br><br><i>Jazakallahu Khairan Kathira. Semoga Allah SWT memberkati rezeki, mempermudahkan segala urusan, serta menerima amal jariah Tuan/Puan dan keluarga. Amin Ya Rabbal Alamin.</i>';
+      $('f').reset(); $('slt').value = 1; upd(); hi('');
+      $('sb').disabled = false; $('sb').textContent = 'Hantar & Sahkan Tempahan';
+      setTimeout(load, 2500);
+    }).catch(function(){
+      $('msg').className = 'msg err'; $('msg').textContent = 'Gagal menghantar. Sila cuba semula.';
+      $('sb').disabled = false; $('sb').textContent = 'Hantar & Sahkan Tempahan';
+    });
+  };
+  rd.readAsDataURL(fl);
+};
+</script>
+</body>
+</html>
